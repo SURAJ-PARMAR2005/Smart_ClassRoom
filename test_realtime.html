@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supabase Realtime Test</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #111; color: #efefef; }
+        #log { white-space: pre-wrap; margin-top: 20px; }
+        .status { font-weight: bold; color: yellow; }
+        .success { color: #4ade80; }
+        .error { color: #f87171; }
+    </style>
+</head>
+<body>
+    <h1>Realtime Connection Test</h1>
+    <div>Status: <span id="status" class="status">Connecting...</span></div>
+    <div id="log"></div>
+
+    <script>
+        // REPLACE THESE WITH YOUR EXACT KEYS FROM .ENV
+        const SUPABASE_URL = 'https://zvvnsnfldqkhvylfhdrh.supabase.co'; 
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2dm5zbmZsZHFraHZ5bGZoZHJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4Njk5NDUsImV4cCI6MjA4MDQ0NTk0NX0.DYknt-fNYfKZqTY1J7907r2zSFfZla1jdsC_0KUW1II';
+
+        function log(msg, type = 'info') {
+            const el = document.getElementById('log');
+            const line = document.createElement('div');
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            if (type === 'error') line.classList.add('error');
+            if (type === 'success') line.classList.add('success');
+            el.prepend(line);
+        }
+
+        async function init() {
+            if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+                log('PLEASE EDIT THE HTML FILE AND PASTE YOUR KEYS FIRST!', 'error');
+                return;
+            }
+
+            const { createClient } = getSupabase();
+            const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+            log('Initializing Channel...');
+
+            const channel = supabase.channel('test-channel')
+                .on(
+                    'postgres_changes',
+                    { event: 'INSERT', schema: 'public', table: 'sensor_readings' },
+                    (payload) => {
+                        log('EVENT RECEIVED: ' + JSON.stringify(payload), 'success');
+                    }
+                )
+                .subscribe((status, err) => {
+                    log('Subscription Status Change: ' + status);
+                    document.getElementById('status').innerText = status;
+                    
+                    if (status === 'SUBSCRIBED') {
+                        log('SUCCESS! Realtime is working.', 'success');
+                        document.getElementById('status').className = 'status success';
+                    }
+                    if (status === 'CHANNEL_ERROR') {
+                        log('ERROR: Channel connection failed.', 'error');
+                        document.getElementById('status').className = 'status error';
+                        if (err) log('Error details: ' + JSON.stringify(err), 'error');
+                    }
+                });
+        }
+        
+        // Helper since we are using CDN
+        function getSupabase() {
+            return window.supabase;
+        }
+
+        // Wait for library
+        setTimeout(init, 1000);
+    </script>
+</body>
+</html>
