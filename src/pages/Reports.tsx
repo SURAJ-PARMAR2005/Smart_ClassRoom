@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { BarChart2, Calendar, Filter } from 'lucide-react';
 import {
     LineChart,

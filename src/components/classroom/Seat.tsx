@@ -1,4 +1,3 @@
-import React from 'react';
 import { User, UserX } from 'lucide-react';
 
 interface SeatProps {

@@ -1,6 +1,6 @@
 
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Monitor, BarChart2, Settings, LogOut, Layers } from 'lucide-react';
+import { LayoutDashboard, BarChart2, Settings, LogOut, Layers } from 'lucide-react';
 import { useClerk, useUser } from '@clerk/clerk-react';
 
 export function Sidebar() {
