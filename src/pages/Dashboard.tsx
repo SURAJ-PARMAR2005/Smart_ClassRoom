@@ -35,7 +35,7 @@ export default function Dashboard() {
     }, []);
 
     return (
-        <div className="flex-1 overflow-y-auto p-6 bg-neutral-50/50">
+        <div className="flex-1 overflow-y-auto p-6 bg-neutral-50/50 animate-fade-in-up">
             <div className="max-w-7xl mx-auto">
                 {/* Greeting */}
                 <div className="mb-8">
@@ -117,7 +117,7 @@ export default function Dashboard() {
                             <Link
                                 key={classroom.id}
                                 to={`/classroom/${classroom.id}`}
-                                className="group bg-white border border-neutral-200 rounded-xl shadow-sm hover:shadow-md hover:border-blue-300 transition-all overflow-hidden block"
+                                className="group bg-white border border-neutral-200 rounded-xl shadow-sm hover:shadow-lg hover:border-blue-300 hover:scale-[1.02] transition-all duration-300 overflow-hidden block"
                             >
                                 <div className="p-6">
                                     <div className="flex justify-between items-start mb-4">

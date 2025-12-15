@@ -1,5 +1,6 @@
 
 import { createClient } from '@supabase/supabase-js';
+import http from 'http';
 
 // Remove dotenv, use built-in Node.js .env loading (Node v20.6.0+)
 // Since user is on Node v22, this is supported.
@@ -25,6 +26,17 @@ if (!supabaseUrl || !supabaseKey) {
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey);
+
+// Create a simple server to satisfy Render's port binding requirement
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Sensor Simulator Running\n');
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
 
 async function simulateSensorData() {
   console.log('Starting sensor simulation...');

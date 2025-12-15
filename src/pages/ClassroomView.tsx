@@ -145,7 +145,7 @@ export default function ClassroomView() {
             <main className="flex-1 flex flex-col min-w-0 bg-neutral-50/50">
                 <Header title={classroom.name} />
 
-                <div className="flex-1 overflow-y-auto p-6">
+                <div className="flex-1 overflow-y-auto p-6 animate-fade-in-up">
                     <div className="max-w-7xl mx-auto h-full flex flex-col lg:flex-row gap-6">
                         <SeatMap
                             seats={seats}
